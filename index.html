@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Little Black Book</title>
+
+  <!-- SEO / META -->
+  <meta name="description" content="My Little Black Book — a private, secure personal contact and memory assistant." />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- FONTS -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- BASIC STYLES -->
+  <style>
+    :root {
+      --bg-dark: #0b0f14;
+      --bg-card: #121824;
+      --accent: #3b82f6;
+      --accent-soft: #93c5fd;
+      --text-main: #e5e7eb;
+      --text-muted: #94a3b8;
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      background: linear-gradient(180deg, #0b0f14, #020617);
+      color: var(--text-main);
+    }
+
+    header {
+      padding: 24px;
+      border-bottom: 1px solid #1e293b;
+      background: rgba(11,15,20,0.9);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 32px 20px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: rgba(59,130,246,0.15);
+      color: var(--accent-soft);
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    input, textarea, select {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #1e293b;
+      background: #020617;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    button {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #020617;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: transparent;
+      border: 1px solid #1e293b;
+      color: var(--text-main);
+    }
+
+    .entry {
+      padding: 14px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .entry:last-child {
+      border-bottom: none;
+    }
+
+    .entry h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+    }
+
+    .entry p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      padding: 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid #1e293b;
+    }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>My Little Black Book</h1>
+    <p>Private. Secure. Personal. Your memory assistant.</p>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- ADD ENTRY -->
+    <section class="card">
+      <span class="pill">New Entry</span>
+      <h2>Add to Your Book</h2>
+
+      <label for="name">Name / Alias</label>
+      <input id="name" type="text" placeholder="First name or nickname" />
+
+      <label for="where">Where You Met</label>
+      <input id="where" type="text" placeholder="Bar, app, gym, event…" />
+
+      <label for="date">Date</label>
+      <input id="date" type="date" />
+
+      <label for="notes">Notes (private)</label>
+      <textarea id="notes" placeholder="Details you want to remember…"></textarea>
+
+      <label for="status">Status</label>
+      <select id="status">
+        <option>Met</option>
+        <option>Talking</option>
+        <option>Dating</option>
+        <option>Paused</option>
+        <option>Archived</option>
+      </select>
+
+      <button>Add Entry</button>
+      <button class="secondary">Clear</button>
+    </section>
+
+    <!-- LIST -->
+    <section class="card">
+      <span class="pill">Your Entries</span>
+      <h2>Saved Profiles</h2>
+
+      <div class="entry">
+        <h3>Jane</h3>
+        <p>Met at coffee shop · Talking</p>
+      </div>
+
+      <div class="entry">
+        <h3>Amanda</h3>
+        <p>Met online · Paused</p>
+      </div>
+
+      <div class="entry">
+        <h3>Sarah</h3>
+        <p>Met at event · Archived</p>
+      </div>
+
+      <!-- JS will render real entries here -->
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      This tool is for personal organization only.  
+      No harassment. No stalking. Respect privacy and consent.
+    </p>
+  </footer>
+
+</body>
+</html>
